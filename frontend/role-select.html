@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyCourses — Choose Your Role</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="role-page">
+  <div class="role-center">
+    <div class="role-header">
+      <div class="login-logo" style="justify-content:center; margin-bottom:0;">
+        <span class="logo-diamond">◈</span>
+        <span class="logo-text">MyCourses</span>
+      </div>
+      <h1 class="role-heading">How will you use MyCourses?</h1>
+      <p class="role-sub">Choose your role. This cannot be changed later.</p>
+    </div>
+    <div class="role-cards">
+      <!-- Student Card -->
+      <div class="role-card" id="studentCard" onclick="selectRole('student')">
+        <div class="role-icon student-icon">🎓</div>
+        <h2 class="role-card-title">Student</h2>
+        <p class="role-card-desc">Browse available courses, enroll in what interests you, and track your learning journey.</p>
+        <ul class="role-features">
+          <li>✓ Browse all courses</li>
+          <li>✓ Enroll &amp; unenroll freely</li>
+          <li>✓ Track your enrolled courses</li>
+        </ul>
+        <div class="role-select-btn">Choose Student</div>
+      </div>
+      <!-- Teacher Card -->
+      <div class="role-card" id="teacherCard" onclick="selectRole('teacher')">
+        <div class="role-icon teacher-icon">👨‍🏫</div>
+        <h2 class="role-card-title">Teacher</h2>
+        <p class="role-card-desc">Create and manage your courses, and see which students have enrolled in them.</p>
+        <ul class="role-features">
+          <li>✓ Create &amp; manage courses</li>
+          <li>✓ View enrolled students</li>
+          <li>✓ Full course control</li>
+        </ul>
+        <div class="role-select-btn">Choose Teacher</div>
+      </div>
+    </div>
+    <p class="role-error" id="roleError" style="display:none;"></p>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="js/role-select.js"></script>
+</body>
+</html>

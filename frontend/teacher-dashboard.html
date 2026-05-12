@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyCourses — Teacher Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- Top Nav -->
+  <nav class="topnav">
+    <div class="topnav-left">
+      <span class="logo-diamond">◈</span>
+      <span class="logo-text">MyCourses</span>
+    </div>
+    <div class="topnav-links">
+      <a href="teacher-dashboard.html" class="nav-link active">My Courses</a>
+    </div>
+    <div class="topnav-right">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <span class="user-name" id="userName">Loading...</span>
+      <img class="user-avatar" id="userAvatar" src="" alt="Profile" referrerpolicy="no-referrer"/>
+      <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- Teacher Hero -->
+  <section class="hero-banner teacher-hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h2 class="hero-greeting" id="heroGreeting">Your Classroom 👨‍🏫</h2>
+        <p class="hero-sub">Manage your courses and track student enrollments.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><span class="stat-num" id="statCourses">0</span><span class="stat-label">Courses Created</span></div>
+        <div class="stat-card accent"><span class="stat-num" id="statStudents">0</span><span class="stat-label">Total Students</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="teacher-layout">
+
+      <!-- Course Form -->
+      <div class="teacher-form-panel" id="courseFormPanel" style="display:none;">
+        <h4 class="form-title" id="formTitle">Create New Course</h4>
+        <input type="hidden" id="editCourseId"/>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Course Title</label>
+            <input type="text" id="fTitle" placeholder="e.g. Introduction to Cloud Computing"/>
+          </div>
+          <div class="form-group full">
+            <label>Description</label>
+            <textarea id="fDescription" rows="3" placeholder="Brief description of this course..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" id="cancelFormBtn">Cancel</button>
+          <button class="btn-primary" id="saveCourseBtn">Create Course</button>
+        </div>
+        <p class="form-error" id="formError" style="display:none;"></p>
+      </div>
+
+      <!-- Course Table Section -->
+      <div class="table-section">
+        <div class="section-header">
+          <h3 class="section-title">My Courses</h3>
+          <button class="add-btn" id="addCourseBtn">+ New Course</button>
+        </div>
+
+        <!-- Course Table -->
+        <div class="course-table-wrap">
+          <table class="course-table" id="courseTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Course Title</th>
+                <th>Description</th>
+                <th>Students</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courseTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+          <div class="empty-state" id="emptyState" style="display:none;">
+            <p>No courses yet. Click <strong>+ New Course</strong> to create your first one.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Students Panel (opens when clicking a course row) -->
+      <div class="students-panel" id="studentsPanel" style="display:none;">
+        <div class="students-panel-header">
+          <h4 class="students-panel-title" id="studentsPanelTitle">Enrolled Students</h4>
+          <button class="close-panel-btn" id="closePanelBtn">✕</button>
+        </div>
+        <div class="students-list" id="studentsList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/theme.js"></script>
+  <script src="js/teacher-dashboard.js"></script>
+</body>
+</html>

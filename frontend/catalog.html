@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyCourses — Course Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- Top Nav -->
+  <nav class="topnav">
+    <div class="topnav-left">
+      <span class="logo-diamond">◈</span>
+      <span class="logo-text">MyCourses</span>
+    </div>
+    <div class="topnav-links">
+      <a href="student-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="catalog.html" class="nav-link active">Catalog</a>
+    </div>
+    <div class="topnav-right">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <span class="user-name" id="userName">Loading...</span>
+      <img class="user-avatar" id="userAvatar" src="" alt="Profile" referrerpolicy="no-referrer"/>
+      <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- Catalog Hero -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h2 class="hero-greeting">Course Catalog 📚</h2>
+        <p class="hero-sub">Browse all available courses. Enroll in anything that interests you.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><span class="stat-num" id="statAll">0</span><span class="stat-label">Total Courses</span></div>
+        <div class="stat-card accent"><span class="stat-num" id="statEnrolled">0</span><span class="stat-label">You're Enrolled</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="catalog-layout">
+      <div class="section-header">
+        <h3 class="section-title">All Courses</h3>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search courses..."/>
+      </div>
+      <div class="module-list" id="catalogList">
+        <div class="empty-state" id="emptyState">
+          <p>No courses available yet. Check back soon!</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirm Dialog -->
+  <div class="dialog-overlay" id="dialogOverlay" style="display:none;">
+    <div class="dialog-box">
+      <h4 class="dialog-title">Unenroll from course?</h4>
+      <p class="dialog-msg" id="dialogMsg">Are you sure you want to unenroll?</p>
+      <div class="dialog-actions">
+        <button class="btn-secondary" id="dialogCancel">Cancel</button>
+        <button class="btn-danger" id="dialogConfirm">Yes, Unenroll</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/theme.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

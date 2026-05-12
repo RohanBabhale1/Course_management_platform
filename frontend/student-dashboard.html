@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyCourses — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- Top Nav -->
+  <nav class="topnav">
+    <div class="topnav-left">
+      <span class="logo-diamond">◈</span>
+      <span class="logo-text">MyCourses</span>
+    </div>
+    <div class="topnav-links">
+      <a href="student-dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="catalog.html" class="nav-link">Catalog</a>
+    </div>
+    <div class="topnav-right">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <span class="user-name" id="userName">Loading...</span>
+      <img class="user-avatar" id="userAvatar" src="" alt="Profile" referrerpolicy="no-referrer"/>
+      <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h2 class="hero-greeting" id="heroGreeting">Good morning 👋</h2>
+        <p class="hero-sub">Here's your course overview for this semester.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total Enrolled</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="content-layout">
+      <section class="course-section">
+        <div class="section-header">
+          <h3 class="section-title">My Courses</h3>
+          <a href="catalog.html" class="add-btn">Browse Catalog →</a>
+        </div>
+        <div class="module-list" id="moduleList">
+          <div class="empty-state" id="emptyState">
+            <p>You haven't enrolled in any courses yet.<br/>
+            <a href="catalog.html" class="empty-link">Browse the catalog to get started →</a></p>
+          </div>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-avatar-wrap">
+            <img class="sidebar-avatar" id="sidebarAvatar" src="" alt="User" referrerpolicy="no-referrer"/>
+          </div>
+          <div class="sidebar-user-info">
+            <h4 id="sidebarName">—</h4>
+            <p id="sidebarEmail" class="sidebar-email">—</p>
+            <span class="role-badge student-badge">Student</span>
+          </div>
+          <div class="sidebar-divider"></div>
+          <p class="sidebar-label">Your Progress</p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+          </div>
+          <p class="progress-pct" id="progressPct">0 courses enrolled</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/theme.js"></script>
+  <script src="js/student-dashboard.js"></script>
+</body>
+</html>
