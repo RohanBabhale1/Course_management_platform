@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher application | MyCourses</title><link rel="stylesheet" href="css/admin.css"></head>
+<body><header><strong>MyCourses / Teach with us</strong><nav><a href="login.html">My dashboard</a></nav></header>
+<main class="application"><h1>Apply to become a teacher</h1><p class="muted">An administrator reviews your qualifications and evidence before enabling course creation. You can learn as a student while your application is pending.</p>
+<section id="status" class="card" aria-live="polite">Loading your application...</section><p id="message" role="status" aria-live="polite"></p>
+<form id="application" class="card" hidden><label for="institution">Institution or organization</label><input id="institution" name="institution" required minlength="2" maxlength="200" autocomplete="organization">
+<label for="qualifications">Qualifications and teaching experience</label><textarea id="qualifications" name="qualifications" required minlength="30" maxlength="2000" placeholder="Describe your subject expertise, qualifications, and teaching experience."></textarea>
+<label for="evidenceUrl">Public credential or professional profile URL</label><input id="evidenceUrl" name="evidenceUrl" type="url" required maxlength="500" placeholder="https://...">
+<p class="muted">Use an institutional profile or verifiable credential link. Do not submit passwords, private identity documents, or confidential information.</p><button type="submit" id="submit">Submit for review</button></form>
+</main><script src="js/teacher-application.js"></script></body></html>

@@ -34,4 +34,6 @@ const CourseSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+CourseSchema.index({ teacherId: 1 });
+
 module.exports = mongoose.model("Course", CourseSchema);

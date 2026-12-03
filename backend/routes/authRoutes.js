@@ -19,6 +19,8 @@ router.get(
   }),
   (req, res) => {
     // Route based on role
+    if (req.user.role === "admin") return res.redirect("/admin.html");
+    if (req.user.role === "student" && ["pending", "rejected"].includes(req.user.teacherApplication?.status)) return res.redirect("/teacher-application.html");
     if (!req.user.role) return res.redirect("/role-select.html");
     if (req.user.role === "student")
       return res.redirect("/student-dashboard.html");
@@ -32,7 +34,7 @@ router.get(
 router.get("/user", getUser);
 
 // Logout
-router.get("/logout", logout);
+router.post("/logout", logout);
 
 // Set role (first-time, protected)
 router.post("/role", isAuthenticated, setRole);

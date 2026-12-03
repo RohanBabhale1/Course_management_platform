@@ -20,6 +20,7 @@ async function loadUser() {
     const res = await fetch('/auth/user');
     if (!res.ok) { window.location.href = '/login.html'; return; }
     const user = await res.json();
+    if (user.role === 'admin') { window.location.href = '/admin.html'; return; }
     if (!user.role) { window.location.href = '/role-select.html'; return; }
     if (user.role !== 'student') { window.location.href = '/teacher-dashboard.html'; return; }
 
@@ -95,11 +96,12 @@ function renderCatalog(filter = '') {
       </div>
       <div class="module-actions">
         ${isEnrolled
-          ? `<button class="action-btn unenroll" onclick="openUnenrollDialog('${course._id}', '${escapeHtml(course.title)}')">Unenroll</button>`
+          ? `<button class="action-btn unenroll" data-action="unenroll">Unenroll</button>`
           : `<button class="action-btn enroll" onclick="enroll('${course._id}')">Enroll</button>`
         }
       </div>
     `;
+    item.querySelector('[data-action="unenroll"]')?.addEventListener('click', () => openUnenrollDialog(course._id, course.title));
     list.appendChild(item);
   });
 }
@@ -163,7 +165,7 @@ function bindEvents() {
 }
 
 async function logout() {
-  await fetch('/auth/logout');
+  await fetch('/auth/logout', { method: 'POST' });
   window.location.href = '/login.html';
 }
 

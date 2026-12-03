@@ -16,6 +16,7 @@ const {
 } = require("../controllers/courseController");
 
 const router = express.Router();
+for (const key of ["id", "courseId", "studentId"]) router.param(key, require("../middleware/requestSafety").validateId);
 
 // Public (but must be logged in)
 router.get("/courses", isAuthenticated, getAllCourses);

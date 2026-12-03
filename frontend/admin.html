@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administration | MyCourses</title><link rel="stylesheet" href="css/admin.css"></head>
+<body><header><strong>MyCourses / Administration</strong><nav><a href="teacher-dashboard.html">Manage all courses</a><button id="logout" type="button">Sign out</button></nav></header>
+<main><h1>Administration</h1><p class="muted">Review teacher credentials, manage accounts, and oversee courses.</p><p id="identity"></p><p id="message" role="status" aria-live="polite"></p>
+<div class="toolbar"><label for="filter">View</label><select id="filter"><option value="">All users</option><option value="pending">Pending teacher applications</option></select><button id="refresh" class="secondary">Refresh</button><span id="total"></span></div>
+<section id="users" aria-label="Users" aria-busy="true"></section><div class="toolbar"><button id="previous" class="secondary">Previous</button><span id="page"></span><button id="next" class="secondary">Next</button></div>
+<details id="auditPanel"><summary>Recent administrative activity</summary><div id="audit"></div></details>
+</main><script src="js/admin.js"></script></body></html>

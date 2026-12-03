@@ -18,8 +18,9 @@ async function loadUser() {
     const res = await fetch('/auth/user');
     if (!res.ok) { window.location.href = '/login.html'; return; }
     const user = await res.json();
+    if (user.role === 'admin') { const link = document.createElement('a'); link.href = '/admin.html'; link.textContent = 'Administration'; link.className = 'nav-link'; document.querySelector('.topnav-links')?.append(link); document.querySelector('.topnav-links .active').textContent = 'All Courses'; document.querySelector('.hero-sub').textContent = 'Manage all courses and enrollments across the platform.'; }
     if (!user.role) { window.location.href = '/role-select.html'; return; }
-    if (user.role !== 'teacher') { window.location.href = '/student-dashboard.html'; return; }
+    if (!['teacher', 'admin'].includes(user.role)) { window.location.href = '/student-dashboard.html'; return; }
 
     document.getElementById('userName').textContent = user.name || 'Teacher';
     document.getElementById('heroGreeting').textContent = `Welcome back, ${(user.name || 'Teacher').split(' ')[0]} 👨‍🏫`;
@@ -71,12 +72,14 @@ function renderTable() {
       <td class="course-date">${date}</td>
       <td>
         <div class="module-actions">
-          <button class="action-btn view-students" onclick="viewStudents('${course._id}', '${escapeHtml(course.title)}')">Students</button>
+          <button class="action-btn view-students" data-action="students">Students</button>
           <button class="action-btn edit" onclick="openEditForm('${course._id}')">Edit</button>
-          <button class="action-btn delete" onclick="deleteCourse('${course._id}', '${escapeHtml(course.title)}')">Delete</button>
+          <button class="action-btn delete" data-action="delete">Delete</button>
         </div>
       </td>
     `;
+    tr.querySelector('[data-action="students"]').addEventListener('click', () => viewStudents(course._id, course.title));
+    tr.querySelector('[data-action="delete"]').addEventListener('click', () => deleteCourse(course._id, course.title));
     tbody.appendChild(tr);
   });
 }
@@ -217,11 +220,12 @@ async function viewStudents(courseId, courseTitle) {
         </div>
         <button 
           class="action-btn delete" 
-          onclick="removeStudent('${courseId}', '${s._id}', '${escapeHtml(s.name)}')"
+          data-action="remove"
           style="margin-left:auto;">
           Remove
         </button>
       `;
+      item.querySelector('[data-action="remove"]').addEventListener('click', () => removeStudent(courseId, s._id, s.name));
       list.appendChild(item);
     });
   } catch (err) {
@@ -251,7 +255,7 @@ function closeStudentsPanel() {
 }
 
 async function logout() {
-  await fetch('/auth/logout');
+  await fetch('/auth/logout', { method: 'POST' });
   window.location.href = '/login.html';
 }
 

@@ -16,11 +16,11 @@
         <span class="logo-text">MyCourses</span>
       </div>
       <h1 class="role-heading">How will you use MyCourses?</h1>
-      <p class="role-sub">Choose your role. This cannot be changed later.</p>
+      <p class="role-sub">Start learning immediately, or apply to teach after administrator verification.</p>
     </div>
     <div class="role-cards">
       <!-- Student Card -->
-      <div class="role-card" id="studentCard" onclick="selectRole('student')">
+      <div class="role-card" id="studentCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole('student')}" onclick="selectRole('student')">
         <div class="role-icon student-icon">🎓</div>
         <h2 class="role-card-title">Student</h2>
         <p class="role-card-desc">Browse available courses, enroll in what interests you, and track your learning journey.</p>
@@ -32,16 +32,16 @@
         <div class="role-select-btn">Choose Student</div>
       </div>
       <!-- Teacher Card -->
-      <div class="role-card" id="teacherCard" onclick="selectRole('teacher')">
+      <div class="role-card" id="teacherCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole('teacher')}" onclick="selectRole('teacher')">
         <div class="role-icon teacher-icon">👨‍🏫</div>
         <h2 class="role-card-title">Teacher</h2>
-        <p class="role-card-desc">Create and manage your courses, and see which students have enrolled in them.</p>
+        <p class="role-card-desc">Submit your qualifications for review. Course management is enabled after administrator approval.</p>
         <ul class="role-features">
           <li>✓ Create &amp; manage courses</li>
           <li>✓ View enrolled students</li>
           <li>✓ Full course control</li>
         </ul>
-        <div class="role-select-btn">Choose Teacher</div>
+        <div class="role-select-btn">Apply to Teach</div>
       </div>
     </div>
     <p class="role-error" id="roleError" style="display:none;"></p>

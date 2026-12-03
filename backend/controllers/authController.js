@@ -41,10 +41,10 @@ const setRole = async (req, res) => {
         .json({ success: false, message: "Role already set" });
     }
 
-    await User.findByIdAndUpdate(req.user._id, { role });
-    req.user.role = role; // ← this is the critical line that was missing
-
-    res.json({ success: true, role });
+    if (role === "teacher") return res.status(400).json({ message: "Submit a teacher application for admin review." });
+    const updated = await User.findOneAndUpdate({ _id: req.user._id, role: null, deletedAt: null }, { role: "student" }, { returnDocument: "after" });
+    if (!updated) return res.status(409).json({ message: "Role already set." });
+    res.json({ success: true, role: updated.role });
   } catch (err) {
     res
       .status(500)

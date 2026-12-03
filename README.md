@@ -1,314 +1,110 @@
 # MyCourses
 
-A full-stack course management web application where **Teachers** create and manage courses and **Students** browse, enroll, and track their learning — all secured with Google Sign-In.
+Course management with Google sign-in, student enrollment, verified teachers, and administrator oversight.
 
----
+## Run locally
 
-## 📸 Screenshots
+Requires **Node.js 20.19+**, MongoDB Atlas (or a MongoDB replica set), and Google OAuth credentials. Transactions require a replica set; a standalone MongoDB instance is not supported.
 
-| Login | Role Selection | Student Dashboard |
-|-------|---------------|-------------------|
-| Centered card with Google Sign-In | Two-card layout to pick your role | Stats banner + enrolled course list |
-| ![login Page](frontend/assets/images/image.png) | ![Role Selection Page](frontend/assets/images/image-1.png) | ![Student Dashboard Page](frontend/assets/images/image-2.png) |
-
-| Course Catalog | Teacher Dashboard | Create Course |
-|----------------|-------------------|---------------|
-| Module list with enroll/unenroll + search | Course management table with enrolled student viewer | Course creation by teacher |
-| ![Course Catalog](frontend/assets/images/image-3.png) | ![Teacher Dashboard Page](frontend/assets/images/image-4.png) | ![Create Course Feature](frontend/assets/images/image-5.png) |
-
----
-
-## ✨ Features
-
-### 🔐 Authentication
-- Google OAuth 2.0 login via Passport.js
-- First-time users pick a role (Student or Teacher) — locked permanently
-- Returning users are auto-routed to their correct dashboard
-- Session stored securely in MongoDB via `connect-mongo`
-
-### 🎓 Student
-- Browse all available courses in the Catalog
-- Enroll and unenroll with a confirm dialog
-- View enrolled courses on the personal dashboard
-- Stats: total enrolled, active courses, semesters
-- Dark mode/Light mode Feature is available
-
-### 👨‍🏫 Teacher
-- Create, edit, and delete courses
-- View all courses in a management table with student count badges
-- Click any course to see the list of enrolled students with their profile photos
-- Stats: total courses created, total students enrolled
-- Dark mode/Light mode Feature is available
-
----
-
-## 🏗️ Architecture
-
-```
-Browser  (HTML / CSS / Vanilla JS)
-    │
-    │  fetch() API calls
-    ▼
-Express.js Server (Node.js)
-    │
-    ├── /auth/*          Google OAuth 2.0 (Passport.js)
-    ├── /api/role         First-time role assignment
-    ├── /api/courses/*    Course CRUD (teacher-protected)
-    └── /api/enroll/*     Enrollment (student-protected)
-    │
-    └── Mongoose ODM ──► MongoDB Atlas
-```
-
----
-
-## 📁 Folder Structure
-
-```
-Group01FinalProject/
-│
-├── backend/
-│   ├── server.js                    # Express entry point
-│   ├── config/
-│   │   ├── db.js                    # MongoDB connection
-│   │   └── passport.js              # Google OAuth strategy
-│   ├── models/
-│   │   ├── User.js                  # User schema (role: student/teacher)
-│   │   ├── Course.js                # Course schema (teacherId ref)
-│   │   └── Enrollment.js            # Enrollment schema (studentId + courseId)
-│   ├── middleware/
-│   │   └── authMiddleware.js        # isAuthenticated / isTeacher / isStudent
-│   ├── controllers/
-│   │   ├── authController.js        # getUser, logout, setRole
-│   │   ├── courseController.js      # CRUD + studentCount aggregation
-│   │   └── enrollController.js      # enroll, unenroll, getMyEnrollments
-│   └── routes/
-│       ├── authRoutes.js            # /auth/google, /auth/user, /auth/logout
-│       ├── courseRoutes.js          # /api/courses (teacher-protected)
-│       └── enrollRoutes.js          # /api/enroll (student-protected)
-│
-├── frontend/
-│   ├── login.html                   # Google Sign-In page
-│   ├── role-select.html             # First-time role selection
-│   ├── student-dashboard.html       # Enrolled courses + stats
-│   ├── teacher-dashboard.html       # Course management table
-│   ├── catalog.html                 # Browse all courses
-│   ├── css/
-│   │   └── style.css                # All styles (warm minimal theme)
-│   ├── assets/
-│   │   └── images/                  # Includes all images required for README.md
-│   └── js/
-│       ├── login.js                 # Auth check + redirect by role
-│       ├── role-select.js           # POST /api/role on first login
-│       ├── student-dashboard.js     # Load enrolled courses + stats
-│       ├── teacher-dashboard.js     # CRUD + view students panel
-│       └── catalog.js               # Enroll/unenroll + search + confirm dialog
-│
-├── .gitignore
-├── package.json
-└── README.md
-```
-
----
-
-## 🗄️ Database Design
-
-### Users
-| Field | Type | Notes |
-|-------|------|-------|
-| googleId | String | Unique, from Google |
-| email | String | Unique |
-| name | String | Google display name |
-| photo | String | Google profile photo URL |
-| role | String | `student`, `teacher`, or `null` (first login) |
-
-### Courses
-| Field | Type | Notes |
-|-------|------|-------|
-| title | String | Required, max 120 chars |
-| description | String | Required, max 500 chars |
-| teacherId | ObjectId | Ref → User |
-| teacherName | String | Denormalized for fast display |
-| createdAt | Date | Auto |
-
-### Enrollments
-| Field | Type | Notes |
-|-------|------|-------|
-| studentId | ObjectId | Ref → User |
-| courseId | ObjectId | Ref → Course |
-| enrolledAt | Date | Auto |
-
-> Unique compound index on `(studentId, courseId)` prevents duplicate enrollments.
-
----
-
-## 🔄 API Reference
-
-### Auth
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/auth/google` | Redirect to Google login |
-| GET | `/auth/google/callback` | OAuth callback — routes by role |
-| GET | `/auth/user` | Return current session user |
-| GET | `/auth/logout` | Destroy session |
-| POST | `/auth/role` | Set role for first-time users |
-
-### Courses (login required)
-| Method | Endpoint | Role | Description |
-|--------|----------|------|-------------|
-| GET | `/api/courses` | Any | All courses with student count |
-| GET | `/api/courses/my` | Teacher | Teacher's own courses |
-| GET | `/api/courses/:id/students` | Teacher | Students enrolled in a course |
-| POST | `/api/courses` | Teacher | Create a course |
-| PUT | `/api/courses/:id` | Teacher | Update a course |
-| DELETE | `/api/courses/:id` | Teacher | Delete course + enrollments |
-
-### Enrollments (student only)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/enroll/my` | My enrolled courses |
-| POST | `/api/enroll/:courseId` | Enroll in a course |
-| DELETE | `/api/enroll/:courseId` | Unenroll from a course |
-
----
-
-## ⚙️ Local Setup
-
-### Prerequisites
-- Node.js v18+
-- A [MongoDB Atlas](https://cloud.mongodb.com) account
-- A [Google Cloud Console](https://console.cloud.google.com) project
-
-### 1. Clone the repo
-
-```bash
-git clone https://<username>:<acess_token>@us-south.git.cloud.ibm.com/23bcs050/Group01FinalProject.git
-cd Group01FinalProject
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Create your `.env` file
-
-```env
-PORT=3000
-MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.mongodb.net/mycourses
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-SESSION_SECRET=a_long_random_string_at_least_32_chars
-BASE_URL=http://localhost:3000
-NODE_ENV=development
-```
-
-### 4. Google OAuth setup
-
-1. Go to [https://console.cloud.google.com](https://console.cloud.google.com)
-2. Create a project → **APIs & Services → Credentials**
-3. Create **OAuth Client ID** → Web Application
-4. Add Authorized Redirect URI: `http://localhost:3000/auth/google/callback`
-5. Copy Client ID and Secret into `.env`
-
-### 5. Run the server
-
-```bash
+```powershell
+npm ci
+# Copy .env.example to .env only if you do not already have .env.
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
+Open http://localhost:3000. `npm start` runs without automatic reload. The server waits for MongoDB before listening; `/health` reports database readiness.
 
----
+Configure these variables in `.env`:
 
-## 🔁 User Flow
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | Connection string with the intended database name, e.g. `/mycourses` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth web client credentials |
+| `SESSION_SECRET` | Random secret of at least 32 characters |
+| `BASE_URL` | Exact application origin, e.g. `http://localhost:3000`, without trailing slash |
+| `ADMIN_EMAIL` | Owner email; defaults to `babhale.rohan6@gmail.com` |
+| `PORT` | Optional; defaults to 3000 |
+| `NODE_ENV` | `development` locally, `production` behind HTTPS |
 
-```
-Open app
-  └── Not logged in? → login.html
-        └── Click "Continue with Google"
-              └── First time? → role-select.html
-                    ├── Choose Student → student-dashboard.html
-                    └── Choose Teacher → teacher-dashboard.html
-              └── Returning user → auto-redirect by role
-```
+Register `http://localhost:3000/auth/google/callback` as a Google OAuth authorized redirect URI. For production, use the HTTPS application origin instead. Production assumes one trusted reverse proxy and uses secure session cookies. Allow your server's IP in Atlas Network Access. Never commit `.env`.
 
-### Student flow
-1. Sign in → select Student (first time only)
-2. Dashboard shows enrolled courses and stats
-3. Go to Catalog → browse all courses
-4. Click **Enroll** → course appears on dashboard
-5. Click **Unenroll** → confirm dialog → removed from list
+## Complete workflow
 
-### Teacher flow
-1. Sign in → select Teacher (first time only)
-2. Dashboard shows course management table
-3. Click **+ New Course** → fill title and description → save
-4. Click **Students** on any row → side panel shows enrolled students with photos
-5. Click **Edit** or **Delete** to manage courses
+1. Express serves the static frontend and the JSON API from the same origin. There is no frontend build or separate frontend server.
+2. Google OAuth verifies the user's email. Passport stores the user ID in a MongoDB-backed session and loads the current user on every request.
+3. The configured owner signs in with Google and receives the `admin` role, opening `/admin.html`. No password-based or demo administrator login exists. If already signed in before configuration, sign out and sign back in.
+4. New users choose Student or Apply to Teach. Student selection grants student access immediately and does not offer teacher registration later. Student dashboards have no teacher application link, and ordinary students cannot open or submit applications directly. Selecting Teacher opens an application, not teacher access.
+5. An applicant provides an institution, qualifications/experience, and an HTTPS credential or professional profile link. Submission makes them a student with a pending teacher application, so they can keep learning.
+6. The administrator filters pending applications, checks the submitted evidence, and approves or rejects with a mandatory review note. Verification is **manual**; the application does not independently validate credentials, send verification emails, or promise a review time.
+7. Approved teachers create, edit, and delete their own courses and view/remove enrolled students. Returning pending/rejected applicants are directed to their application status after login. Rejected applicants see the feedback and can reapply.
+8. Students browse courses, enroll once per course, and unenroll. Their dashboard shows enrolled courses.
+9. The administrator can manage every course and its enrollments, revoke teacher permissions, delete users, and inspect recent administrative activity.
 
----
+Existing self-assigned teachers without an approved application become students at server startup and must apply. Their courses are preserved and remain visible; the administrator can manage them. Revocation also preserves courses, removes teaching permissions, and allows reapplication. Changes to permissions apply to subsequent requests, including existing sessions.
 
-## 🌐 IBM Cloud Deployment
+## Administration
 
-```bash
-# Login
-ibmcloud login
-ibmcloud target --cf
+Sign in as **babhale.rohan6@gmail.com** to access `/admin.html` (unless `ADMIN_EMAIL` is changed).
 
-# Set environment variables
-ibmcloud cf set-env Group01FinalProject MONGODB_URI "your_atlas_uri"
-ibmcloud cf set-env Group01FinalProject GOOGLE_CLIENT_ID "your_id"
-ibmcloud cf set-env Group01FinalProject GOOGLE_CLIENT_SECRET "your_secret"
-ibmcloud cf set-env Group01FinalProject SESSION_SECRET "your_secret"
-ibmcloud cf set-env Group01FinalProject BASE_URL "https://your-app.mybluemix.net"
-ibmcloud cf set-env Group01FinalProject NODE_ENV "production"
+- Review pending applications with supporting details and evidence links.
+- Approve, reject, or revoke teaching access with a recorded reason.
+- Open **Manage all courses** to create, edit, delete, or inspect any course and remove enrollments.
+- Delete users with confirmation. Their courses and related enrollments are removed atomically. Existing sessions become invalid and future sign-in is blocked.
+- View the latest 100 administrative audit entries. User lists are paginated in groups of 50.
 
-# Deploy
-ibmcloud cf push Group01FinalProject
+Deletion retains an identity tombstone (email, Google ID, deletion timestamp) to prevent automatic account recreation; profile details and application contents are cleared. It is not complete personal-data erasure. Administrator accounts cannot be deleted or demoted through this interface. Additional administrator assignment is intentionally not exposed as a public endpoint.
+
+## Demo data
+
+```powershell
+npm run seed:demo
 ```
 
-Then add `https://your-app.mybluemix.net/auth/google/callback` to your Google Console authorized redirect URIs.
+Adds six clearly fictional `@example.com` users: two approved teachers, three students, and one pending teacher applicant; four `[Demo]` courses; and five enrollments. All demo users have `isDemo: true` and cannot authenticate. Use your real Google account to explore the course catalog or admin dashboard.
 
-`manifest.yml`:
-```yaml
-applications:
-  - name: Group01FinalProject
-    memory: 256M
-    instances: 1
-    buildpack: nodejs_buildpack
+The seed uses stable identities and upserts, so reruns do not duplicate records or overwrite application decisions. It never clears the database or resurrects deleted users. Rerunning may recreate deleted demo courses/enrollments for active demo users. It writes to the database selected by `MONGODB_URI`.
+
+## API
+
+| Method | Endpoint | Access |
+| --- | --- | --- |
+| GET | `/auth/google`, `/auth/google/callback` | Google OAuth |
+| GET | `/auth/user` | Current user |
+| POST | `/auth/logout` | End session |
+| POST | `/auth/role` | New user; student only |
+| POST | `/api/teacher-application` | Signed-in eligible applicant |
+| GET | `/api/admin/users?page=1&status=pending` | Admin; status filter optional |
+| PATCH | `/api/admin/users/:id/teacher` | Admin; `{ decision: "approve"/"reject"/"revoke", note }` |
+| DELETE | `/api/admin/users/:id` | Admin |
+| GET | `/api/admin/audit` | Admin |
+| GET | `/api/courses` | Signed in |
+| GET | `/api/courses/my` | Approved teacher's courses; all courses for admin |
+| POST | `/api/courses` | Approved teacher or admin |
+| PUT, DELETE | `/api/courses/:id` | Owning approved teacher or admin |
+| GET | `/api/courses/:id/students` | Owning approved teacher or admin |
+| DELETE | `/api/courses/:id/students/:studentId` | Owning approved teacher or admin |
+| GET | `/api/enroll/my` | Student |
+| POST, DELETE | `/api/enroll/:courseId` | Student |
+| GET | `/health` | Readiness |
+
+Mutating requests require an `Origin` header matching `BASE_URL`; browser fetch sends this automatically. OAuth uses session-backed state validation. Cookies are HTTP-only and SameSite=Lax. Input sizes, resource IDs, course fields, and teacher application fields are validated. Administrative changes and cascading deletion use transactions and audit records. Course counts use aggregation instead of one query per course.
+
+## Tests
+
+```powershell
+npm test
 ```
 
----
+Node's test runner and Supertest exercise real Express sessions, OAuth verification logic, role escalation prevention, application approval/rejection/revocation, ownership, admin protection, deletion cleanup, origin checks, and demo seed repeatability. Tests use a separate temporary MongoDB replica set, never the configured Atlas database. The first run downloads a MongoDB binary and can take several minutes. Tests do not perform an interactive Google login.
 
-## 👥 Team — Group 01
+## Source map
 
-| Member | Role | Branch |
-|--------|------|--------|
-| 23BCS050 | DevOps & Repository Setup | `feature/devops-setup` |
-| 23BCS071 | Backend API | `feature/backend-api` |
-| 23BCS026 | Frontend UI | `feature/frontend-ui` |
-| 23BCS129 | Integration & Testing | `feature/integration-testing` |
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Frontend | HTML5, CSS3, Vanilla JavaScript |
-| Backend | Node.js, Express.js |
-| Database | MongoDB Atlas, Mongoose ODM |
-| Authentication | Google OAuth 2.0, Passport.js |
-| Sessions | express-session, connect-mongo |
-| Deployment | IBM Cloud (Cloud Foundry) |
-
----
-
-## 📚 References
-
-- [Passport.js Google Strategy](http://www.passportjs.org/packages/passport-google-oauth20/)
-- [Mongoose Documentation](https://mongoosejs.com/docs/)
-- [IBM Cloud CF Docs](https://cloud.ibm.com/docs/cloud-foundry-public)
-- [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2)
-- [MongoDB Atlas](https://www.mongodb.com/atlas)
+- `backend/server.js`: startup validation, session middleware, HTTP routes, shutdown.
+- `backend/config/passport.js`: verified Google identity and owner administrator bootstrap.
+- `backend/models/`: users/applications, courses, enrollments, audit trail.
+- `backend/middleware/`: authentication, authorization, origin and input guards.
+- `backend/routes/`: auth, teacher applications, administration, courses, enrollment.
+- `backend/controllers/`: authentication, course and enrollment operations.
+- `frontend/`: login, role selection, application form, student/teacher dashboards, catalog, administration.
+- `scripts/seed-demo.js`: repeatable fictional demo data.
+- `test/workflow.test.js`: isolated integration coverage.

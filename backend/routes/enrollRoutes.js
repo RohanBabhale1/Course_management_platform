@@ -12,6 +12,7 @@ const {
 } = require("../controllers/enrollController");
 
 const router = express.Router();
+for (const key of ["id", "courseId", "studentId"]) router.param(key, require("../middleware/requestSafety").validateId);
 
 router.get("/enroll/my", isStudent, getMyEnrollments);
 router.post("/enroll/:courseId", isStudent, enrollCourse);

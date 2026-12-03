@@ -25,4 +25,6 @@ const EnrollmentSchema = new mongoose.Schema(
 // Prevent a student from enrolling twice in the same course
 EnrollmentSchema.index({ studentId: 1, courseId: 1 }, { unique: true });
 
+EnrollmentSchema.index({ courseId: 1 });
+
 module.exports = mongoose.model("Enrollment", EnrollmentSchema);

@@ -16,6 +16,7 @@ async function loadUser() {
     const res = await fetch('/auth/user');
     if (!res.ok) { window.location.href = '/login.html'; return; }
     const user = await res.json();
+    if (user.role === 'admin') { window.location.href = '/admin.html'; return; }
     if (!user.role) { window.location.href = '/role-select.html'; return; }
     if (user.role !== 'student') { window.location.href = '/teacher-dashboard.html'; return; }
 
@@ -105,7 +106,7 @@ function bindEvents() {
 
 
 async function logout() {
-  await fetch('/auth/logout');
+  await fetch('/auth/logout', { method: 'POST' });
   window.location.href = '/login.html';
 }
 

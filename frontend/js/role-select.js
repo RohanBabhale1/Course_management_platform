@@ -11,6 +11,7 @@
     if (!res.ok) { window.location.href = '/login.html'; return; }
 
     const user = await res.json();
+    if (user.role === 'admin') { window.location.href = '/admin.html'; return; }
     if (!user || !user._id) { window.location.href = '/login.html'; return; }
 
     // If role already set, redirect away
@@ -22,6 +23,7 @@
 })();
 
 async function selectRole(role) {
+  if (role === 'teacher') { window.location.href = '/teacher-application.html'; return; }
   const errorEl = document.getElementById('roleError');
   errorEl.style.display = 'none';
 
